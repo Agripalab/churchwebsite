@@ -1,0 +1,189 @@
+*{
+  margin:0px;
+  padding:0px;
+}
+body{
+background-color: lightgray;
+}
+@media(max-width:580px ){
+  .desktop-view{
+    display:none;
+  }
+  .top-element-mobile{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 10px 20px;
+    z-index: 1000px;
+    position: fixed;
+    top:0px;
+    left:0px;
+    right:0px;
+    background-color: rgb(18, 18, 77);
+    color:white;
+    border-bottom: 2px solid gold;
+
+  }
+  .left-element{
+    font-size: 15px;
+    font-weight: bold;
+
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+  }
+  .church-log-img{
+    width: 50px;
+    height: 50px;
+  }
+  #menu-btn{
+    background-color: transparent;
+    border:none;
+  }
+  .mobile-view-side-bar{
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items:center;
+    background-color: rgb(18, 18, 77);
+    border-left: 2px solid gold;
+    width: 20%;
+    position: fixed;
+    right: 0px;
+    top:55px;
+    bottom:0px;
+    transition: all 0.5s ease-in-out;
+    z-index:1000px;
+    transform: translateX(100%);
+  }
+  .mobile-view-side-bar.open{
+    transform: translateX(0%);
+  }
+  .mobile-view-side-bar ul{
+    list-style-type: none;
+  }
+  .mobile-view-side-bar ul li{
+    padding: 50px 10px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    
+  }
+  .church-intro{
+    width: 100%;
+    height: 300px;
+  }
+  .church-archivements{
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: right;
+    padding:10px;
+  }
+  .church-archivements div{
+    margin-right: 20px;
+  }
+  .buttons{
+    padding: 10px;
+  }
+  .buttons button{
+    padding: 5px;
+    margin-right: 10px;
+    font-weight: bold;
+  }
+  .vist-btn{
+    background-color:transparent;
+    color: white;
+    border:2px solid gold;
+    transition: all 0.5s ease-in-out;
+    padding: 5px;
+    font-weight: bold;
+    border-radius: 20%;
+  }
+  .vist-btn:hover{
+    background-color: gold;
+    color: blue;
+    border:2px solid gold;
+    transform: scale(1.2);
+    padding: 5px;
+    font-weight: bold;
+    border-radius: 20%;
+  }
+  .watch-sermons{
+    background-color:transparent;
+    color: white;
+    border-bottom:gold  2px solid;
+    border-right: gold  2px solid;
+    border-left:  gold 2px solid;
+    transition: all 0.5s ease-in-out;
+    padding: 5px;
+    font-weight: bold;
+  }
+  .watch-sermons:hover{
+    background-color: gold;
+    color: rgb(11, 11, 121);
+    border-bottom:gold  2px solid;
+    border-right: gold  2px solid;
+    border-left:  gold 2px solid;
+    transform: scale(1.2);
+    padding: 5px;
+    font-weight: bold;
+  }
+  .bottom-church-elements{
+    display:flex;
+    flex-direction: column;
+    background-color:whitesmoke;
+    color:black;
+  }
+  .bottom-church-elements div{
+    padding: 10px;
+    font-weight: bold;
+  }
+  .motivation-box{
+    border: 2px solid gold;
+    padding: 10px;
+  }
+  .brife-history{
+    display:none;
+  }
+  .contact-us{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+  }
+  .social-icons{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .social-icons div{
+    margin-right: 50px;
+    padding:20px
+  }
+}
+
+
+
+.church-intro{
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), 
+    url('/assets/debby-hudson-sgdyBq6kheQ-unsplash.jpg');
+    position:relative;
+    z-index: -1;
+    margin-top: 57px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color:white;
+    filter:brightness(100%);
+}
+.church-comment{
+  filter:brightness(100%);
+  position:fixed;
+  bottom:0px;
+  left:0px;
+  right:0px;
+}
