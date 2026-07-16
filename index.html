@@ -3,87 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>hope of life church </title>
+    <title>New Hope Foundation Church</title>
     <link rel="stylesheet" href="./css/index.css">
 </head>
 <body>
-    <nav class="top-elements desktop-view" >
-        <div class="left-elements">NEW hope FUNDATION CHURCH <div class="church-log"><img src="https://img.icons8.com/dotty/80/church.png" alt="church log"></div></div>
+    <nav class="top-elements desktop-view">
+        <div class="left-elements">NEW HOPE FOUNDATION CHURCH
+            <div class="church-log"><img src="https://img.icons8.com/dotty/80/church.png" alt="church logo"></div>
+        </div>
         <div class="right-elements">
             <ul>
-                <li class="church-programs">About</li>
-                <li class="church-programs">Ministries</li>
-                <li class="church-programs">Sermons</li>
-                <li class="church-programs">Contact Us</li>
-                <li class="church-programs">Giving</li>
+                <li class="church-programs"><a href="/pages/about.html">About</a></li>
+                <li class="church-programs"><a href="/index.html#ministries">Ministries</a></li>
+                <li class="church-programs"><a href="/index.html#sermons">Sermons</a></li>
+                <li class="church-programs"><a href="/index.html#contact">Contact Us</a></li>
+                <li class="church-programs"><a href="/index.html#giving">Giving</a></li>
             </ul>
         </div>
     </nav>
 
+    <!-- mobile view top bar -->
+    <nav class="top-element-mobile">
+        <div class="left-element">NEW HOPE FOUNDATION CHURCH</div>
+        <div class="right-element">
+            <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+                <img src="https://img.icons8.com/external-jumpicon-glyph-ayub-irawan/32/external-dot-basic-ui-jumpicon-glyph-jumpicon-glyph-ayub-irawan.png" alt="menu button">
+            </button>
+        </div>
+    </nav>
 
-
-    <!-- mobile view side bar -->
-     <nav class="top-element-mobile">
-        <div class="left-element">NEW hope FUNDATION CHURCH </div>
-        <div class="right-element"> <button id="menu-btn"><img src="https://img.icons8.com/external-jumpicon-glyph-ayub-irawan/32/external-dot-basic-ui-jumpicon-glyph-jumpicon-glyph-ayub-irawan.png" alt=" menu button"></button></div>
-     </nav>
-     <div class="mobile-view-side-bar">
+    <div class="mobile-view-side-bar" id="mobile-view-side-bar">
         <ul id="mobile-view-side-bar-items">
-            <li class="church-programs" id="mobile-view-side-items">About</li>
-            <li class="church-programs" id="mobile-view-side-items">Ministries</li>
-            <li class="church-programs" id="mobile-view-side-items">Sermons</li>
-            <li class="church-programs" id="mobile-view-side-items">Contactus</li>
+            <li class="church-programs" id="mobile-view-side-items"><a href="#about">About</a></li>
+            <li class="church-programs" id="mobile-view-side-items"><a href="#ministries">Ministries</a></li>
+            <li class="church-programs" id="mobile-view-side-items"><a href="#sermons">Sermons</a></li>
+            <li class="church-programs" id="mobile-view-side-items"><a href="#contact">Contact Us</a></li>
         </ul>
+    </div>
 
-     </div>
+    <div class="church-intro" id="sermons">
+        <img src="./assets/debby-hudson-sgdyBq6kheQ-unsplash.jpg" alt="Congregation in worship" class="background-pic">
 
-
-     <div class="church-intro">
-
-            <div class="church-comment">
-                <div class="church-welcoming-text">
-                    <P class="main-title"> <span>C</span>ONNECTING  YOU TO FAITH  AND  A CHRISTIAN COMMUNITY  </P>
-                    <p class="sub-intro-text">Discover  a welcoming community , inspirin sermons and ways to connect and grow in faith</p>
-                </div>
-                <div class="buttons">
-                    <button class="vist-btn">Vist us</button>
-                    <button class="watch-sermons">Watch sermons</button>
-                </div>
-
-                <div class="church-archivements">
-                        <div class="total-sermons">SERMONS <span class="sermons-add-sign">200+</span></div>
-                        <div class="year-founded">1992</div>
-                        <div class="prayer-support">27 <span class="slash-sign">/</span>7</div>
-                </div>
+        <div class="church-comment">
+            <div class="church-welcoming-text">
+                <p class="main-title"><span>C</span>onnecting you to faith and a Christian community</p>
+                <p class="sub-intro-text">Discover a welcoming community, inspiring sermons, and ways to connect and grow in faith.</p>
             </div>
-     </div>
+            <div class="buttons">
+                <button class="vist-btn">Visit us</button>
+                <button class="watch-sermons">Watch sermons</button>
+            </div>
 
+            <div class="church-archivements">
+                <div class="stat-item"><span class="stat-number">2000<span class="sermons-add-sign">+</span></span><span class="stat-label">Sermons</span></div>
+                <div class="stat-item"><span class="stat-number year-founded">1992</span><span class="stat-label">Founded</span></div>
+                <div class="stat-item"><span class="stat-number">24<span class="slash-sign">/</span>7</span><span class="stat-label">Prayer support</span></div>
+            </div>
+        </div>
+    </div>
 
-     <div class="bottom-church-elements">
+    <div class="bottom-church-elements" id="ministries">
         <div class="motivation-box">
-            <p>Love God .</p>
+            <p>Love God.</p>
             <p>Love your neighbor as yourself.</p>
             <p>Love people unconditionally.</p>
-            <p>Leave a Legacy of Faith.</p>
+            <p>Leave a legacy of faith.</p>
         </div>
-        <div class="brife-history">
+        <div class="brife-history" id="about">
             <p>New Hope Foundation Church is a vibrant and welcoming Christian community dedicated to spreading the message of hope, love, and faith. Since its founding in 1992, our church has been a place where individuals and families can come together to worship, grow spiritually, and serve others. We offer a variety of ministries, engaging sermons, and opportunities for fellowship, all aimed at helping our members deepen their relationship with God and make a positive impact in the world around them.</p>
-            <p>MARK 12:31 'And you shall love the Lord your God with all your heart, with all your soul, with all your mind, and with all your strength.'"</p>
+            <blockquote class="scripture-quote">Mark 12:31 &mdash; "And you shall love the Lord your God with all your heart, with all your soul, with all your mind, and with all your strength."</blockquote>
         </div>
-     </div>
+    </div>
 
-     <div class="contact-us">
+    <div class="contact-us" id="contact">
         <div class="contact-us-text">
-            <h2>FOLLOW US </h2>
+            <h2>Follow us</h2>
             <p>We would love to hear from you! Whether you have questions about our church, want to get involved in our ministries, or simply want to connect with our community, please don't hesitate to reach out. Our team is here to assist you and provide any information you may need. We look forward to welcoming you and helping you on your spiritual journey.</p>
             <div class="social-icons">
-                <div class="facebook-icon"><img src="https://img.icons8.com/ios-filled/50/facebook-new.png" alt="facebook icon"></div>
-                <div class="twitter-icon"><img src="https://img.icons8.com/ios-filled/50/twitter.png" alt="twitter icon"></div>
-                <div class="instagram-icon"><img src="https://img.icons8.com/ios-filled/50/instagram-new.png" alt="instagram icon"></div>
+                <div class="facebook-icon"><img src="https://img.icons8.com/windows/32/facebook-new.png" alt="facebook icon"></div>
+                <div class="twitter-icon"><img src="https://img.icons8.com/ios-glyphs/30/twitterx--v2.png" alt="twitter icon"></div>
+                <div class="instagram-icon"><img src="https://img.icons8.com/ios/50/instagram-new--v1.png" alt="instagram icon"></div>
             </div>
         </div>
-     </div>
+    </div>
 
-     <script src="/js/mobil-vie.js"></script>
+    <script src="/js/mobil-vie.js"></script>
 </body>
 </html>

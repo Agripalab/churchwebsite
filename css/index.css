@@ -1,189 +1,573 @@
-*{
-  margin:0px;
-  padding:0px;
-}
-body{
-background-color: lightgray;
-}
-@media(max-width:580px ){
-  .desktop-view{
-    display:none;
-  }
-  .top-element-mobile{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding: 10px 20px;
-    z-index: 1000px;
-    position: fixed;
-    top:0px;
-    left:0px;
-    right:0px;
-    background-color: rgb(18, 18, 77);
-    color:white;
-    border-bottom: 2px solid gold;
 
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F5F7FA;
+  color: #2B2B2B;
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
-  .left-element{
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ============ Keyframes ============ */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px 0 rgba(107, 229, 242, 0.55), 0 0 0 0 rgba(53, 44, 222, 0.4); }
+  50%      { box-shadow: 0 0 26px 6px rgba(107, 229, 242, 0.85), 0 0 14px 2px rgba(53, 44, 222, 0.5); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.55; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ Desktop navbar — glassmorphism + scroll blur ============ */
+.top-elements {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 52px;
+  background: rgba(18, 14, 135, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(107, 229, 242, 0.25);
+  color: #FFFFFF;
+  transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+
+.top-elements.scrolled {
+  padding: 12px 52px;
+  background: rgba(18, 14, 135, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(18, 14, 135, 0.35);
+}
+
+.left-elements {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.church-log img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) saturate(100%) invert(88%) sepia(21%) saturate(1017%) hue-rotate(140deg) brightness(101%);
+}
+
+.right-elements ul {
+  list-style: none;
+  display: flex;
+  gap: 38px;
+}
+
+.right-elements .church-programs {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding-bottom: 6px;
+}
+
+.right-elements .church-programs a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, #6BE5F2, #352CDE);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+  border-radius: 2px;
+}
+
+.right-elements .church-programs a:hover::after,
+.right-elements .church-programs a.active::after {
+  transform: scaleX(1);
+}
+
+.right-elements .church-programs a:hover,
+.right-elements .church-programs a.active {
+  color: #6BE5F2;
+}
+
+/* ============ Mobile top bar ============ */
+.top-element-mobile { display: none; }
+
+@media (max-width: 600px) {
+  .desktop-view { display: none; }
+
+  .top-element-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(18, 14, 135, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(107, 229, 242, 0.4);
+  }
+
+  .left-element {
+    font-family: 'Poppins', sans-serif;
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 700;
+  }
 
-    display:flex;
-    align-items:center;
-    flex-direction:column;
-  }
-  .church-log-img{
-    width: 50px;
-    height: 50px;
-  }
-  #menu-btn{
-    background-color: transparent;
-    border:none;
-  }
-  .mobile-view-side-bar{
-    display:flex;
+  #menu-btn { background: transparent; border: none; cursor: pointer; }
+  #menu-btn img { filter: brightness(0) saturate(100%) invert(88%) sepia(21%) saturate(1017%) hue-rotate(140deg) brightness(101%); }
+
+  .mobile-view-side-bar {
+    display: flex;
     flex-direction: column;
-    justify-content:center;
-    align-items:center;
-    background-color: rgb(18, 18, 77);
-    border-left: 2px solid gold;
-    width: 20%;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #120E87 0%, #352CDE 100%);
+    border-left: 2px solid #6BE5F2;
+    width: 66%;
     position: fixed;
-    right: 0px;
-    top:55px;
-    bottom:0px;
-    transition: all 0.5s ease-in-out;
-    z-index:1000px;
+    right: 0; top: 58px; bottom: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 999;
     transform: translateX(100%);
   }
-  .mobile-view-side-bar.open{
-    transform: translateX(0%);
+
+  .mobile-view-side-bar.open { transform: translateX(0%); }
+
+  .mobile-view-side-bar ul { list-style: none; width: 100%; text-align: center; }
+
+  .mobile-view-side-bar ul li {
+    padding: 24px 10px;
+    margin: 6px 0;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease, transform 0.3s ease;
   }
-  .mobile-view-side-bar ul{
-    list-style-type: none;
+
+  .mobile-view-side-bar ul li:hover {
+    cursor: pointer;
+    color: #6BE5F2;
+    transform: scale(1.1);
   }
-  .mobile-view-side-bar ul li{
-    padding: 50px 10px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: bold;
-    
+
+  .church-intro { margin-top: 58px; height: 78vh; min-height: 440px; border-radius: 0 0 32px 32px; }
+  .church-comment { padding: 0 22px 28px; }
+
+  .church-archivements {
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: flex-start;
+    padding: 18px 0 0;
   }
-  .church-intro{
-    width: 100%;
-    height: 300px;
-  }
-  .church-archivements{
-    display:flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: right;
-    padding:10px;
-  }
-  .church-archivements div{
-    margin-right: 20px;
-  }
-  .buttons{
-    padding: 10px;
-  }
-  .buttons button{
-    padding: 5px;
-    margin-right: 10px;
-    font-weight: bold;
-  }
-  .vist-btn{
-    background-color:transparent;
-    color: white;
-    border:2px solid gold;
-    transition: all 0.5s ease-in-out;
-    padding: 5px;
-    font-weight: bold;
-    border-radius: 20%;
-  }
-  .vist-btn:hover{
-    background-color: gold;
-    color: blue;
-    border:2px solid gold;
-    transform: scale(1.2);
-    padding: 5px;
-    font-weight: bold;
-    border-radius: 20%;
-  }
-  .watch-sermons{
-    background-color:transparent;
-    color: white;
-    border-bottom:gold  2px solid;
-    border-right: gold  2px solid;
-    border-left:  gold 2px solid;
-    transition: all 0.5s ease-in-out;
-    padding: 5px;
-    font-weight: bold;
-  }
-  .watch-sermons:hover{
-    background-color: gold;
-    color: rgb(11, 11, 121);
-    border-bottom:gold  2px solid;
-    border-right: gold  2px solid;
-    border-left:  gold 2px solid;
-    transform: scale(1.2);
-    padding: 5px;
-    font-weight: bold;
-  }
-  .bottom-church-elements{
-    display:flex;
-    flex-direction: column;
-    background-color:whitesmoke;
-    color:black;
-  }
-  .bottom-church-elements div{
-    padding: 10px;
-    font-weight: bold;
-  }
-  .motivation-box{
-    border: 2px solid gold;
-    padding: 10px;
-  }
-  .brife-history{
-    display:none;
-  }
-  .contact-us{
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 30px;
-  }
-  .social-icons{
-    display:flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    margin-top: 10px;
-  }
-  .social-icons div{
-    margin-right: 50px;
-    padding:20px
-  }
+
+  .stat-item { padding: 14px 16px; }
+
+  .buttons { padding: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .bottom-church-elements { grid-template-columns: 1fr; padding: 56px 20px; }
+  .brife-history { display: block; }
+  .motivation-box { padding: 32px 24px; }
+  .contact-us { padding: 64px 20px; }
 }
 
-
-
-.church-intro{
-  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), 
-    url('/assets/debby-hudson-sgdyBq6kheQ-unsplash.jpg');
-    position:relative;
-    z-index: -1;
-    margin-top: 57px;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    color:white;
-    filter:brightness(100%);
+/* ============ Hero ============ */
+.church-intro {
+  position: relative;
+  margin-top: 68px;
+  height: 92vh;
+  min-height: 580px;
+  color: #FFFFFF;
+  overflow: hidden;
+  border-radius: 0 0 48px 48px;
+  box-shadow: 0 20px 50px rgba(18, 14, 135, 0.35);
 }
-.church-comment{
-  filter:brightness(100%);
-  position:fixed;
-  bottom:0px;
-  left:0px;
-  right:0px;
+
+.background-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.church-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(107, 229, 242, 0.35), transparent 45%),
+    linear-gradient(180deg, rgba(18, 14, 135, 0.55) 0%, rgba(18, 14, 135, 0.45) 35%, rgba(9, 7, 66, 0.94) 100%);
+}
+
+.church-comment {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 0 52px 60px;
+  z-index: 2;
+}
+
+.church-welcoming-text { max-width: 660px; }
+
+.main-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1.15;
+  letter-spacing: 0.3px;
+}
+
+.main-title span {
+  font-size: 1.5em;
+  background: linear-gradient(135deg, #6BE5F2, #352CDE);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sub-intro-text {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #F5F7FA;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 18px;
+}
+
+.buttons button {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 30px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vist-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1.5px solid #6BE5F2;
+  backdrop-filter: blur(4px);
+}
+
+.vist-btn:hover {
+  background: linear-gradient(135deg, #6BE5F2, #352CDE);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(53, 44, 222, 0.45);
+}
+
+.watch-sermons {
+  background: linear-gradient(135deg, #352CDE, #120E87);
+  color: #FFFFFF;
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+.watch-sermons:hover { transform: translateY(-3px); }
+
+/* ripple glow on click */
+.buttons button::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 12px; height: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.buttons button.rippling::after {
+  animation: ripple 0.6s ease-out;
+}
+
+.church-archivements {
+  margin-top: 42px;
+  display: flex;
+  gap: 22px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 26px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(107, 229, 242, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-6px);
+  border-color: #6BE5F2;
+  box-shadow: 0 12px 30px rgba(53, 44, 222, 0.35);
+}
+
+.stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  background: linear-gradient(135deg, #6BE5F2, #FFFFFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #F5F7FA;
+}
+
+.sermons-add-sign { -webkit-text-fill-color: #6BE5F2; }
+
+.year-founded { display: inline-block; }
+
+/* ============ Ministries + About ============ */
+.bottom-church-elements {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 44px;
+  padding: 100px 52px;
+  background: #F5F7FA;
+}
+
+.motivation-box {
+  background: linear-gradient(150deg, #352CDE 0%, #120E87 100%);
+  border-radius: 20px;
+  padding: 50px 38px;
+  align-self: start;
+  box-shadow: 0 20px 45px rgba(18, 14, 135, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.motivation-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 90% 10%, rgba(107, 229, 242, 0.3), transparent 55%);
+  pointer-events: none;
+}
+
+.motivation-box p {
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 21px;
+  color: #FFFFFF;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(107, 229, 242, 0.2);
+}
+
+.motivation-box p:last-child { border-bottom: none; }
+
+.brife-history { align-self: center; }
+
+.brife-history > p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #2B2B2B;
+}
+
+.brife-history > p::first-letter {
+  font-family: 'Poppins', sans-serif;
+  font-size: 54px;
+  font-weight: 800;
+  float: left;
+  line-height: 0.8;
+  margin: 6px 10px 0 0;
+  background: linear-gradient(135deg, #352CDE, #6BE5F2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scripture-quote {
+  margin-top: 30px;
+  padding: 20px 24px;
+  border-left: 4px solid #6BE5F2;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(43, 43, 43, 0.08);
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #120E87;
+}
+
+/* ============ Contact ============ */
+.contact-us {
+  background: radial-gradient(circle at top, #352CDE 0%, #120E87 60%, #0a0763 100%);
+  color: #FFFFFF;
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-us-text {
+  max-width: 640px;
+  text-align: center;
+}
+
+.contact-us-text h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #FFFFFF, #6BE5F2, #FFFFFF);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+.contact-us-text p {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #F5F7FA;
+}
+
+.social-icons {
+  margin-top: 34px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.social-icons > div {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(107, 229, 242, 0.4);
+  backdrop-filter: blur(6px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  cursor: pointer;
+}
+
+.social-icons img { width: 20px; height: 20px; filter: invert(1); }
+
+.social-icons > div:hover {
+  transform: translateY(-6px) scale(1.08);
+  background: linear-gradient(135deg, #352CDE, #6BE5F2);
+  box-shadow: 0 14px 30px rgba(107, 229, 242, 0.45);
+}
+
+/* ============ Floating back-to-top button ============ */
+#back-to-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #352CDE, #120E87);
+  color: #FFFFFF;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(18, 14, 135, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease, box-shadow 0.3s ease;
+  z-index: 900;
+  animation: floatY 3s ease-in-out infinite;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  box-shadow: 0 14px 34px rgba(107, 229, 242, 0.55);
+}
+
+/* ============ Responsive tune-ups ============ */
+@media (max-width: 900px) and (min-width: 601px) {
+  .bottom-church-elements { grid-template-columns: 1fr; padding: 80px 36px; }
+  .top-elements { padding: 16px 32px; }
+}
+
+@media (min-width: 1600px) {
+  .church-comment, .bottom-church-elements, .top-elements { padding-left: 96px; padding-right: 96px; }
 }
