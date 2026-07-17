@@ -1,0 +1,259 @@
+/* =========================================================
+   New Hope Church — Sermons Page (lightweight)
+   Palette: #320E87 #352CDE #6BA5F2 #9DD9F5 #CBEEF3
+   No CSS variables — literal hex values throughout.
+   ========================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #201347;
+  background: #ffffff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #320E87;
+  line-height: 1.2;
+}
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: .4rem; }
+h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+
+p { color: #3d3465; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+section { padding: 4rem 6vw; }
+
+.section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .75rem;
+  font-weight: 700;
+  color: #352CDE;
+  margin-bottom: .4rem;
+}
+.center { text-align: center; }
+
+:focus-visible { outline: 3px solid #6BA5F2; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1.9rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: .92rem;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  cursor: pointer;
+}
+.btn-icon { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+.btn-primary {
+  background: linear-gradient(135deg, #352CDE, #6BA5F2);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(53, 44, 222, .35);
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 0 4px rgba(107,165,242,.25), 0 16px 30px rgba(53,44,222,.4);
+}
+.btn-light { background: #ffffff; color: #320E87; box-shadow: 0 10px 26px rgba(0,0,0,.22); }
+.btn-light .btn-icon { filter: none; }
+.btn-light:hover { transform: translateY(-3px) scale(1.03); }
+.btn-card {
+  display: inline-block;
+  background: #CBEEF3;
+  color: #320E87;
+  padding: .55rem 1.3rem;
+  border-radius: 50px;
+  font-size: .82rem;
+  font-weight: 600;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.s-card:hover .btn-card { background: #352CDE; color: #fff; transform: translateY(-2px); }
+.btn-inline { margin-top: .4rem; }
+
+/* ---------- Header ---------- */
+.site-header { background: #320E87; }
+.header-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1rem 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.brand { color: #fff; font-family: Georgia, serif; font-weight: 700; font-size: 1.15rem; }
+.brand em { font-style: normal; color: #9DD9F5; }
+.main-nav { display: flex; gap: 1.6rem; }
+.main-nav a { color: #fff; font-size: .92rem; font-weight: 500; transition: color .2s ease; }
+.main-nav a:hover { color: #9DD9F5; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1508973379184-7517410fb0bc?w=1400&q=80') center/cover no-repeat;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(50,14,135,.8), rgba(53,44,222,.65) 60%, rgba(20,10,60,.85));
+}
+.hero-content { position: relative; z-index: 2; color: #fff; max-width: 640px; padding: 0 1.5rem; }
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  margin-bottom: .7rem;
+  text-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.hero-sub { color: #CBEEF3; font-size: clamp(1rem, 1.8vw, 1.2rem); margin-bottom: 1.8rem; font-weight: 300; }
+
+/* ---------- Featured Sermon ---------- */
+.featured { background: #ffffff; }
+.feature-card {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #CBEEF3;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(50,14,135,.18);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 55px rgba(50,14,135,.28);
+}
+.feature-thumb { position: relative; overflow: hidden; min-height: 260px; }
+.feature-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.feature-card:hover .feature-thumb img { transform: scale(1.08); }
+
+.play-badge {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(50,14,135,.55);
+  backdrop-filter: blur(2px);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 0 rgba(107,165,242,.6);
+  transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+}
+.play-badge img { width: 30px; height: 30px; filter: brightness(0) invert(1); }
+.feature-card:hover .play-badge {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: rgba(53,44,222,.85);
+  box-shadow: 0 0 0 14px rgba(107,165,242,.18);
+}
+.play-badge.small { width: 52px; height: 52px; }
+.play-badge.small img { width: 22px; height: 22px; }
+
+.feature-info { padding: 2.4rem 2.2rem; display: flex; flex-direction: column; justify-content: center; }
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .3rem;
+  font-size: .85rem;
+  color: #352CDE;
+  font-weight: 600;
+  margin-bottom: .9rem;
+}
+.meta-icon { width: 16px; height: 16px; opacity: .85; }
+.meta-icon-cal { margin-left: .6rem; }
+.desc { font-size: .95rem; margin-bottom: 1.4rem; }
+
+/* ---------- Recent Sermons Grid ---------- */
+.recent { background: linear-gradient(180deg, #ffffff, #CBEEF3); }
+.sermon-grid {
+  max-width: 1300px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+}
+.s-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(50,14,135,.1);
+  transition: transform .3s ease, box-shadow .3s ease;
+  display: block;
+}
+.s-card:hover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(50,14,135,.22); }
+.s-thumb { position: relative; height: 170px; overflow: hidden; }
+.s-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.s-card:hover .s-thumb img { transform: scale(1.12); }
+.s-info { padding: 1.3rem 1.3rem 1.6rem; }
+.s-info .meta { font-size: .78rem; }
+.s-info .desc { font-size: .88rem; margin-bottom: 1.1rem; }
+
+/* ---------- Subscribe CTA ---------- */
+.subscribe {
+  background: linear-gradient(120deg, #320E87, #352CDE, #6BA5F2);
+  background-size: 200% 200%;
+  animation: gradientShift 9s ease infinite;
+  text-align: center;
+  padding: 4.5rem 6vw;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.subscribe-inner { max-width: 560px; margin: 0 auto; }
+.subscribe h2 { color: #fff; margin-bottom: .8rem; }
+.subscribe p { color: #E8F1FE; margin-bottom: 1.8rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #1a0a4d;
+  color: #A9BFEE;
+  text-align: center;
+  padding: 1.6rem;
+  font-size: .82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  section { padding: 3.4rem 5vw; }
+}
+
+@media (max-width: 768px) {
+  .feature-card { grid-template-columns: 1fr; }
+  .feature-thumb { min-height: 220px; }
+}
+
+@media (max-width: 480px) {
+  section { padding: 2.8rem 6vw; }
+  .header-inner { padding: .9rem 5vw; justify-content: center; text-align: center; }
+  .main-nav { gap: 1.1rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .sermon-grid { grid-template-columns: 1fr; }
+  .feature-info { padding: 1.8rem 1.4rem; }
+}
+
+@media (max-width: 320px) {
+  .btn { padding: .7rem 1.4rem; font-size: .82rem; }
+}
