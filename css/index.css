@@ -228,8 +228,8 @@ a { color: inherit; text-decoration: none; }
 /* ============ Hero ============ */
 .church-intro {
   position: relative;
-  margin-top: 68px;
-  height: 92vh;
+  margin-top: 60px;
+  height: 100vh;
   min-height: 580px;
   color: #FFFFFF;
   overflow: hidden;
